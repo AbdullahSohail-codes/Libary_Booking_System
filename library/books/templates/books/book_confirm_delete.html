@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Delete Book — LibraryMS{% endblock %}
+{% block page_title %}Delete Book{% endblock %}
+
+{% block content %}
+<div style="max-width:460px;">
+    <div class="card" style="text-align:center; padding:40px;">
+        <div style="font-size:48px; margin-bottom:16px;">🗑</div>
+        <h2 style="font-family:'Playfair Display',serif; margin-bottom:10px;">Delete "{{ object.title }}"?</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:28px;">This action cannot be undone.</p>
+        <form method="post" style="display:flex; gap:10px; justify-content:center;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'book-list' %}" class="btn btn-ghost">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

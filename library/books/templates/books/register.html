@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Register — LibraryMS{% endblock %}
+{% block page_title %}Create Account{% endblock %}
+
+{% block content %}
+<div style="max-width:420px;">
+    <div class="card">
+        <h2 style="font-family:'Playfair Display',serif; margin-bottom:24px; font-size:22px;">Create an account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:8px;">Create Account</button>
+        </form>
+        <p style="text-align:center; margin-top:20px; font-size:13px; color:var(--muted);">
+            Already have an account? <a href="{% url 'login' %}" style="color:var(--accent);">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
