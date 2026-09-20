@@ -1,1 +1,1 @@
-Created by => ABDULLAH SOHAIL
+Developed By - ABDULLAH SOHAIL
